@@ -1,5 +1,9 @@
 # ml-foundations
 
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** ML foundations
+<!-- project-family:end -->
+
 Last updated: 2026-11-10
 
 Implement ML algorithms from scratch and compare them with reference implementations under reproducible protocols.
