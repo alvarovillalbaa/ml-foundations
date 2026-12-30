@@ -6,8 +6,8 @@ This page covers the Bernoulli gradient microscope. The
 [least-squares v1 contract](least-squares-v1.md) covers the local
 linear-regression and ridge implementation. The exact historical
 Bernoulli snapshot passed offline wheel and fresh-install acceptance.
-[Lab report](../../../lab/docs/results/2026/11-16/rl-installed-acceptance.md) ·
-[Acceptance receipt](../../../lab/docs/results/2026/11-16/rl-installed-acceptance-v1.json)
+Lab report (local Lab record `docs/results/2026/11-16/rl-installed-acceptance.md`) ·
+Acceptance receipt (local Lab record `docs/results/2026/11-16/rl-installed-acceptance-v1.json`)
 
 ## Responsibility
 

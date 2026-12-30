@@ -29,7 +29,7 @@ by the whole-batch reference. Token products and the final sum still
 use finite floating-point arithmetic. The Lab test uses an exact
 rational derivative at logit zero so small residuals can be checked
 independently of finite differences of a floating-point loss.
-[Accumulation contract](../specs/README.md#numeric-and-proof-limits) · [Lab verification](../../../lab/docs/results/2026/11-21/bernoulli-gradient-accumulation.md)
+[Accumulation contract](../specs/README.md#numeric-and-proof-limits) · Lab verification (local Lab record `docs/results/2026/11-21/bernoulli-gradient-accumulation.md`)
 
 ## Scale the saturated Bernoulli derivative before rounding
 
@@ -65,7 +65,7 @@ the parameter derivative is about `−2.89e−65`.
 The owner tests check both logit signs. Lab estimates the logit-800
 derivative from a high-precision scalar difference and follows it
 through AdamW and a checkpoint restart.
-[Lab study](../../../lab/docs/results/2026/11-25/saturated-bernoulli-gradient.md)
+Lab study (local Lab record `docs/results/2026/11-25/saturated-bernoulli-gradient.md`)
 
 ## Complete the logit before checking its range
 
@@ -87,7 +87,7 @@ give the same mean gradient as one. With clipping inactive and
 `β₁ = β₂ = 1/2`, the first moments are `g/2` and `g²/2` coordinatewise.
 The third parameter becomes `1/8`, which is the next microbatch's logit.
 A checkpoint saved after the first microbatch reproduces the same update.
-[Numeric contract](../specs/README.md#numeric-and-proof-limits) · [Trainer check](../../../lab/docs/results/2026/11-25/bernoulli-logit-cancellation.md)
+[Numeric contract](../specs/README.md#numeric-and-proof-limits) · Trainer check (local Lab record `docs/results/2026/11-25/bernoulli-logit-cancellation.md`)
 
 ## Separate model, objective, and optimizer
 
@@ -165,7 +165,7 @@ represented features, weights, intercept and targets. It completes each
 coordinate, including the penalty derivative, before rounding it to a
 float. Lab checks both examples by taking central differences of the
 exact quadratic loss.
-[Independent loss and installed-wheel checks](../../../lab/docs/results/2026/11-20/least-squares-gradient-cancellation.md)
+Independent loss and installed-wheel checks (local Lab record `docs/results/2026/11-20/least-squares-gradient-cancellation.md`)
 
 ### Complete an affine expression before checking its range
 
@@ -184,7 +184,7 @@ The retry forms exact fractions of the represented operands and rounds
 the completed expression once. Lab checks the loss with an independent
 rational objective and obtains the derivative by exact central differences.
 A final value whose float conversion overflows still raises an error.
-[Lab arithmetic and B03 checks](../../../lab/docs/results/2026/11-20/least-squares-affine-range.md)
+Lab arithmetic and B03 checks (local Lab record `docs/results/2026/11-20/least-squares-affine-range.md`)
 
 ### Keep the residual through the reduction
 
@@ -217,7 +217,7 @@ The fallback retains this change by rebuilding and evaluating the
 whole update with exact fractions. Lab computes the derivative from
 the exact loss at two nearby parameter vectors. A central difference
 is exact for this quadratic because the even powers of the offset cancel.
-[Independent exact-loss and B03 checks](../../../lab/docs/results/2026/11-25/least-squares-update-range.md)
+Independent exact-loss and B03 checks (local Lab record `docs/results/2026/11-25/least-squares-update-range.md`)
 
 ## Direct fitting with QR
 
@@ -260,7 +260,7 @@ intercept. Forming `XᵀX` this way retains the exact products. With ridge
 `λ = 1/2` on the two-row identity example, `n λ = 1` and the coefficients
 are `A/2` and `B/2`. Final conversion can still round a coefficient to
 zero or reject an overflow.
-[Independent oracle and Lab handoff](../../../lab/docs/results/2026/11-21/least-squares-target-range.md)
+Independent oracle and Lab handoff (local Lab record `docs/results/2026/11-21/least-squares-target-range.md`)
 
 ## Check derivatives independently
 
@@ -288,6 +288,6 @@ that ambiguity. Repeated feature rows increase their influence in the
 least-squares objective. A large, distant feature with a changed label
 can pull the fit even when the query lies far from that row. A nearest
 neighbor rule can produce a different prediction at those same queries.
-Lab's [frozen diagnostic study](../../../lab/docs/results/2026/11-19/linear-reference.md)
+Lab's frozen diagnostic study (local Lab record `docs/results/2026/11-19/linear-reference.md`)
 records these differences and the exact failure boundaries. It uses
 synthetic probes and leaves a later learned estimator to its own experiment.

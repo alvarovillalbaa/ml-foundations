@@ -51,8 +51,8 @@ installation, wheel build, dependency download, trainer, model, provider or GPU
 operation occurred at that stage. Storage Guard initially rejected build/install
 allocation. Subsequent offline acceptance under an explicit task exception
 verified the locked local wheel, fresh isolated installation and 24 installed
-tests; [Lab's report](../../../../../lab/docs/results/2026/11-16/rl-installed-acceptance.md)
-and [receipt](../../../../../lab/docs/results/2026/11-16/rl-installed-acceptance-v1.json)
+tests; Lab's report (local Lab record `docs/results/2026/11-16/rl-installed-acceptance.md`)
+and receipt (local Lab record `docs/results/2026/11-16/rl-installed-acceptance-v1.json`)
 own that evidence. Publication, pin changes and normal Git-URL resolution remain
 outside the proof. Original extraction provenance was preserved.
 

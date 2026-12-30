@@ -1,6 +1,10 @@
 # ml-foundations
 
-Last updated: 2026-11-19
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** ML foundations
+<!-- project-family:end -->
+
+Last updated: 2026-12-30
 
 Implement ML algorithms from scratch and compare them with reference implementations under reproducible protocols.
 
@@ -10,13 +14,15 @@ its derivative. The least-squares module fits small linear and ridge
 models and exposes the analytic gradient and a single descent update.
 [Least-squares contract](docs/specs/least-squares-v1.md)
 
-The earlier [Lab acceptance report](../lab/docs/results/2026/11-16/rl-installed-acceptance.md)
-and [receipt](../lab/docs/results/2026/11-16/rl-installed-acceptance-v1.json)
+The earlier Lab acceptance report (local Lab record `docs/results/2026/11-16/rl-installed-acceptance.md`)
+and receipt (local Lab record `docs/results/2026/11-16/rl-installed-acceptance-v1.json`)
 record five wheels, four fresh environments and 122 installed tests across the
 four candidate components and the declared old runtime dependency. Acceptance
 used explicitly staged local wheels with --no-deps under the approved storage
 exception. Publication, composition pins and normal Git-URL resolution remain
 outside that proof.
+
+[2027 implementation plan · Numerical checks and CPU reference](docs/roadmap/2027.md)
 
 ## Independent use
 
@@ -28,7 +34,7 @@ Run the regression example from this checkout.
 PYTHONPATH=src python3 -B -m ml_foundations.least_squares examples/least-squares.json
 ```
 
-In the Lab workspace, the [linear reference study](../lab/docs/results/2026/11-19/linear-reference.md)
+In the Lab workspace, the linear reference study (local Lab record `docs/results/2026/11-19/linear-reference.md`)
 compares the implementation with exact arithmetic, contrasts predictions
 with a nearest-neighbor baseline, and records the fresh offline wheel check.
 The current integration suite also checks predictions, residuals and updates
@@ -114,6 +120,8 @@ a frozen surrogate objective, not PPO, GRPO or a neural sequence model.
 
 Use independently, or register a pinned version in [Lab](https://github.com/alvarovillalbaa/lab). A dependency on Lab is never required. Libraries connect through declared dependencies or explicit artifact/job interfaces.
 
-[Specification and next work](docs/specs/README.md) · [Extraction provenance](docs/sources/lab-provenance.json)
+[Specification and next work](docs/specs/README.md) · [Extraction provenance](docs/provenance/lab-provenance.json)
 
 MIT applies to the code and authored documentation in this repository. External datasets, model weights, provider services, and third-party projects retain their own terms.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
