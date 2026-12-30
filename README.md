@@ -10,6 +10,8 @@ Implement ML algorithms from scratch and compare them with reference implementat
 
 **Status: planned.** This repository currently contains specifications and an implementation backlog. It has no executable engine or installable package.
 
+[2027 implementation plan · Numerical checks and CPU reference](docs/roadmap/2027.md)
+
 ## Independent use
 
 Read [the component specification](docs/specs/README.md) and choose its first bounded implementation task. No runtime dependency or installation is required to use the specification.
