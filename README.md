@@ -22,6 +22,10 @@ PYTHONPATH=src python3 -B -m ml_foundations.classification docs/roadmap/classifi
 PYTHONPATH=src python3 -B -m ml_foundations.classification examples/nonseparable-v1.json
 ```
 
+The [fixed-logit response fixture](examples/causal-response-v1.json) gives
+an independent trainer a target at every position. [Reproduce the CPU
+vectorized and causal checks](docs/specs/classification-v1.md#cross-checks).
+
 The earlier Lab acceptance report (local Lab record `docs/results/2026/11-16/rl-installed-acceptance.md`)
 and receipt (local Lab record `docs/results/2026/11-16/rl-installed-acceptance-v1.json`)
 record five wheels, four fresh environments and 122 installed tests across the

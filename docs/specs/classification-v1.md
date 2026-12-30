@@ -39,6 +39,33 @@ was 2.19e-12 or less at zero and 5.02e-12 or less for the nonzero
 The [frozen study](../../examples/nonseparable-v1.json) at commit
 `885e8df` reached 0.593055 train and 0.329394 development loss at step 20.
 Accuracy was 9/10 and 6/6 on these small authored samples. No conclusion
-about generalization, trainer parity, vectorized kernels or installed
+about generalization, scaled training or installed
 package behavior follows. The reference targets moderate binary64 inputs
 and rejects nonfinite logits and overflowing sums.
+
+## Cross-checks
+
+The optional [PyTorch example](../../examples/check_torch.py) runs on an
+existing CPU runtime. The package and unit tests need only Python. The
+comparison uses float64 matrix multiplication, masked cross entropy and
+autograd at the initial parameters and after one scalar update. On Python
+3.11.8 with PyTorch 2.4.0, both points matched loss, weight derivatives and
+bias derivatives with maximum absolute error zero at tolerance 1e-12.
+
+```sh
+PYTHONPATH=src python3 -B examples/check_torch.py docs/roadmap/classification-v1.json
+PYTHONPATH=src python3 -B -m unittest discover -s tests/unit -p test_causal_response.py
+```
+
+Supply [causal-response/v1](../../examples/causal-response-v1.json) by file
+path to the trainer's `model_pretraining.response_loss` command. The SHA-256
+is `b683c3be1887fac6f076072e69af9c33a43f3dac324ee204afdb24c39ac8cf7f`.
+The token mask selects targets, so position t predicts the token at t+1.
+The first row contributes log(4), log(5/2), log(2) at positions 1, 2, 3.
+The second contributes log(2), log(5) at positions 0 and 1. Its genuine
+EOS shares ID 3 with padding. The final row is fully masked. The global
+mean is log(200)/5. The [unit check](../../tests/unit/test_causal_response.py)
+evaluates each scored logit as a one-feature classifier. The separate
+trainer check matched every position and the mean within 2.23e-16 on
+Python 3.12. This validates the tiny fixed example only. No installation,
+model training or transfer to a packed kernel was tested.
