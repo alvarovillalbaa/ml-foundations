@@ -8,11 +8,19 @@ Last updated: 2026-12-30
 
 Implement ML algorithms from scratch and compare them with reference implementations under reproducible protocols.
 
-The local package has two standard-library implementations. The RL
+The local package has three standard-library implementations. The RL
 gradient microscope evaluates a fixed Bernoulli policy loss and checks
 its derivative. The least-squares module fits small linear and ridge
 models and exposes the analytic gradient and a single descent update.
 [Least-squares contract](docs/specs/least-squares-v1.md)
+
+The [masked classification reference](docs/specs/classification-v1.md)
+checks each parameter against a scalar loss and reproduces a full-batch trace.
+
+```sh
+PYTHONPATH=src python3 -B -m ml_foundations.classification docs/roadmap/classification-v1.json
+PYTHONPATH=src python3 -B -m ml_foundations.classification examples/nonseparable-v1.json
+```
 
 The earlier Lab acceptance report (local Lab record `docs/results/2026/11-16/rl-installed-acceptance.md`)
 and receipt (local Lab record `docs/results/2026/11-16/rl-installed-acceptance-v1.json`)
