@@ -1,0 +1,14 @@
+{
+  "parameters": [0.0],
+  "objective": {
+    "reduction": "token_mean",
+    "reward_normalization": "none",
+    "kl_coefficient": 1.0
+  },
+  "trajectories": [
+    {"reward": 0.0, "tokens": [
+      {"features": [1.0], "action": 1, "reference_probability": 0.25},
+      {"features": [999.0], "action": 0, "mask": false}
+    ]}
+  ]
+}

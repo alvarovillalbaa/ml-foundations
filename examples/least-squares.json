@@ -1,0 +1,6 @@
+{
+  "schema": "ml-foundations.least-squares/v1",
+  "features": [[0], [1]],
+  "targets": [0, 2],
+  "predict": [[0], [1], [3]]
+}
